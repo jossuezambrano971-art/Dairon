@@ -1,45 +1,95 @@
-def calcular_estadisticas(datos):
-    if not datos
-        return None
-    
-    suma = 0
-    for numero in datos:
-        suma += numero
-    
-    promedio = suma / len(datos
-    
-    maximo = datos[0]
-    minimo = datos[0]
-    
-    for i in range(1, len(datos)):
-        if datos[i] > maximo:
-            maximo = datos[i
-        if datos[i] < minimo:
-            minimo = datos[i]
-    
-    resultado = {
-        'promedio': promedio,
-        'maximo': maximo
-        'minimo': minimo,
-        'cantidad': len(datos)
-    }
-    
-    return resultado
+# Archivo: ejemplo_codacy.py
+# Código intencionalmente defectuoso para análisis en Codacy
 
-numeros = [15, 8, 23, 42, 7, 19, 31]
-estadisticas = calcular_estadisticas(numeros
+def validar_usuario(usuario, edad, activo):
+    # Complejidad alta (muchos if anidados)
+    if usuario is not None:
+        if usuario != "":
+            if edad > 0:
+                if edad < 120:
+                    if activo == True:
+                        print("Usuario válido y activo")
+                    else:
+                        print("Usuario válido pero inactivo")
+                else:
+                    print("Edad inválida")
+            else:
+                print("Edad inválida")
+        else:
+            print("Usuario vacío")
+    else:
+        print("Usuario nulo")
 
-print("Estadísticas de los números:")
-print(f"Promedio: {estadisticas['promedio']}")
-print(f"Máximo: {estadisticas['maximo']}")
-print(f"Mínimo: {estadisticas['minimo']}
-print(f"Cantidad: {estadisticas['cantidad']}")
 
-lista_vacia = []
-resultado_vacio = calcular_estadisticas(lista_vacia)
-if resultado_vacio
-    print("Lista vacía procesada")
+def validar_usuario_duplicado(usuario, edad, activo):
+    # Duplicación casi exacta del método anterior
+    if usuario is not None:
+        if usuario != "":
+            if edad > 0:
+                if edad < 120:
+                    if activo == True:
+                        print("Usuario válido y activo")
+                    else:
+                        print("Usuario válido pero inactivo")
+                else:
+                    print("Edad inválida")
+            else:
+                print("Edad inválida")
+        else:
+            print("Usuario vacío")
+    else:
+        print("Usuario nulo")
 
-for i in range(5):
-    print(f"Iteración {i})
-        print("Dentro del ciclo")
+
+def calcular_descuento(tipo_cliente, total):
+    descuento = 0
+
+    # Complejidad ciclomática elevada
+    if tipo_cliente == "A":
+        descuento = total * 0.10
+    elif tipo_cliente == "B":
+        descuento = total * 0.15
+    elif tipo_cliente == "C":
+        descuento = total * 0.20
+    elif tipo_cliente == "D":
+        descuento = total * 0.25
+    elif tipo_cliente == "E":
+        descuento = total * 0.30
+    elif tipo_cliente == "F":
+        descuento = total * 0.35
+    else:
+        descuento = 0
+
+    return descuento
+
+
+def funcion_con_asuntos():
+    password = "admin123"   # Credencial hardcodeada (issue de seguridad)
+    x = 10
+    y = 0
+
+    resultado = 0  # Variable innecesaria
+
+    if y != 0:
+        resultado = x / y
+    else:
+        print("No se puede dividir para cero")
+
+    print("La contraseña es:", password)
+
+
+def funcion_sin_cobertura():
+    # Función que nunca se llama (afecta cobertura)
+    print("Esta función no tiene pruebas ni uso")
+
+
+def main():
+    validar_usuario("Juan", 25, True)
+    validar_usuario_duplicado("Ana", 30, False)
+    print(calcular_descuento("C", 1000))
+    funcion_con_asuntos()
+    variable_no_usada = 999  # Issue: variable no utilizada
+
+
+main()
+
